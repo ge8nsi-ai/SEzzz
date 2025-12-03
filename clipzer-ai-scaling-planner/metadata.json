@@ -1,0 +1,5 @@
+{
+  "name": "Clipzer AI Scaling Planner",
+  "description": "An innovative web application for fitness trainers to get an instant, AI-generated business scaling plan. The app uses Gemini to create custom strategies based on the trainer's current revenue.",
+  "requestFramePermissions": []
+}

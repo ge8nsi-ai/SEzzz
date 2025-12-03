@@ -1,0 +1,87 @@
+<div class="mt-12 md:mt-16 max-w-2xl mx-auto">
+  @switch (formState()) {
+    @case ('idle') {
+      <div class="bg-slate-900/50 border border-slate-700/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm animate-fade-in">
+        <form [formGroup]="detailsForm" (ngSubmit)="onSubmit()">
+          <div class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-300">Full Name</label>
+              <input type="text" id="name" formControlName="name" class="mt-2 block w-full bg-slate-800 border border-slate-600 rounded-md py-3 px-4 text-white placeholder-slate-400 focus:ring-2 focus:ring-purple-400 focus:border-purple-400 outline-none transition duration-150" placeholder="e.g., Alex Carter">
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-300">Email Address</label>
+              <input type="email" id="email" formControlName="email" class="mt-2 block w-full bg-slate-800 border border-slate-600 rounded-md py-3 px-4 text-white placeholder-slate-400 focus:ring-2 focus:ring-purple-400 focus:border-purple-400 outline-none transition duration-150" placeholder="you@example.com">
+            </div>
+
+            <div>
+              <label for="revenue" class="block text-sm font-medium text-slate-300">Current Monthly Revenue</label>
+              <select id="revenue" formControlName="revenue" class="mt-2 block w-full bg-slate-800 border border-slate-600 rounded-md py-3 px-4 text-white focus:ring-2 focus:ring-purple-400 focus:border-purple-400 outline-none transition duration-150">
+                @for(option of revenueOptions; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <button type="submit" [disabled]="detailsForm.invalid" class="w-full text-lg font-semibold rounded-lg px-8 py-4 bg-purple-600 text-white hover:bg-purple-500 transition-all duration-300 shadow-[0_0_20px_theme(colors.purple.500/0.4)] disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed disabled:shadow-none">
+              Generate My Free Plan
+            </button>
+          </div>
+        </form>
+      </div>
+    }
+    @case ('loading') {
+      <div class="text-center animate-fade-in p-8">
+        <div class="flex justify-center items-center mb-6">
+          <svg class="animate-spin h-12 w-12 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-semibold text-white">Crafting Your Blueprint...</h3>
+        <p class="text-slate-400 mt-2">Our AI is analyzing your data to build a unique scaling strategy.</p>
+      </div>
+    }
+    @case ('success') {
+      @if(generatedPlan(); as plan) {
+      <div class="bg-slate-900/50 border border-slate-700/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm animate-fade-in-slow">
+        <h3 class="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">{{plan.title}}</h3>
+        <p class="text-center mt-3 text-slate-300">{{plan.introduction}}</p>
+
+        <div class="mt-8 space-y-8">
+          @for(step of plan.steps; track step.title; let i = $index) {
+            <div class="border-l-4 border-purple-400 pl-6">
+              <h4 class="text-xl font-semibold text-white">Step {{i + 1}}: {{step.title}}</h4>
+              <p class="mt-2 text-slate-400">{{step.description}}</p>
+              <ul class="mt-4 list-disc list-inside space-y-2 text-slate-300">
+                @for(point of step.action_points; track point) {
+                  <li>{{point}}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+         <p class="text-center mt-8 font-semibold text-slate-300">{{plan.conclusion}}</p>
+         <div class="mt-8 text-center">
+            <button (click)="resetForm()" class="font-semibold rounded-lg px-8 py-3 bg-slate-700 text-white hover:bg-slate-600 transition-all duration-200">
+                Start Over
+            </button>
+         </div>
+      </div>
+      }
+    }
+    @case ('error') {
+      <div class="bg-red-900/30 border border-red-500/50 rounded-2xl p-8 text-center animate-fade-in">
+        <h3 class="text-2xl font-semibold text-red-400">An Error Occurred</h3>
+        <p class="text-red-300 mt-2">{{ errorMessage() }}</p>
+        <div class="mt-6">
+            <button (click)="resetForm()" class="font-semibold rounded-lg px-8 py-3 bg-slate-700 text-white hover:bg-slate-600 transition-all duration-200">
+                Try Again
+            </button>
+        </div>
+      </div>
+    }
+  }
+</div>
